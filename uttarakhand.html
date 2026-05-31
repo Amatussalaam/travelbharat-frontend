@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Uttarakhand - TravelBharat</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Unique Navbar Color */
+        .navbar {
+            background: #3b6e8f; /* cool mountain blue */
+            color: white;
+            padding: 15px 30px;
+        }
+
+        .navbar h1 {
+            margin: 0;
+        }
+
+        /* Page Styling */
+        .details-container {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .details-container img {
+            width: 400px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .details-container h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .details-container h3 {
+            font-size: 24px;
+            margin-top: 30px;
+            color: #3b6e8f;
+        }
+
+        .details-container p {
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #3b6e8f;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background: #2a516a;
+        }
+        .book-btn {
+    margin-top: 20px;
+    padding: 14px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    background: linear-gradient(135deg,#0077b6,#00b4d8);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg,#005f87,#0096c7);
+}
+/* =========================
+   MOBILE RESPONSIVE UI
+========================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 14px 16px;
+        text-align: center;
+    }
+
+    .navbar h1 {
+        font-size: 22px;
+    }
+
+    .details-container {
+        padding: 20px 15px;
+    }
+
+    .details-container h2 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .details-container h3 {
+        font-size: 22px;
+    }
+
+    .details-container p {
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: justify;
+    }
+
+    .details-container img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 14px;
+        margin-top: 15px;
+    }
+
+    .book-btn,
+    .back-btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 14px;
+        font-size: 16px;
+        margin-top: 18px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        box-sizing: border-box;
+    }
+}
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+
+    .details-container h2 {
+        font-size: 28px;
+    }
+
+    .details-container h3 {
+        font-size: 20px;
+    }
+
+    .details-container p {
+        font-size: 14px;
+    }
+
+    .book-btn,
+    .back-btn {
+        font-size: 15px;
+        padding: 13px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <h1>TravelBharat 🇮🇳</h1>
+</nav>
+
+<!-- Content -->
+<section class="details-container">
+
+    <h2>Uttarakhand</h2>
+    <p>Land of Gods with Mountains & Spiritual Destinations</p>
+
+    <img src="images/uttarakhand.jpg" alt="Uttarakhand">
+
+    <h3>About Uttarakhand</h3>
+    <p>
+        Uttarakhand, known as the “Land of Gods” (Devbhoomi), is a beautiful state in northern India
+        surrounded by the Himalayas. It is famous for its spiritual significance, natural beauty,
+        and adventure activities. The state is home to sacred pilgrimage sites like Kedarnath and Badrinath.
+        It offers scenic hill stations, rivers, forests, and wildlife sanctuaries.
+        Uttarakhand is also a popular destination for trekking, camping, and river rafting.
+        Its peaceful environment attracts both spiritual seekers and nature lovers.
+    </p>
+
+    <h3>Best Time to Visit</h3>
+    <p>
+        The best time to visit Uttarakhand is from March to June for pleasant weather and sightseeing.
+        This is ideal for visiting hill stations like Nainital and Mussoorie.
+        For pilgrimage tours, April to October is suitable.
+        Winters (November to February) bring snowfall, making it perfect for snow lovers,
+        especially in places like Auli. Monsoon season (July to September) should be avoided due to landslides.
+    </p>
+
+    <h3>Top Attractions</h3>
+    <p>
+        Uttarakhand offers many famous attractions such as Nainital, known for its beautiful lake and hills.
+        Mussoorie is called the “Queen of Hills” and offers stunning views.
+        Rishikesh is famous for yoga, spirituality, and river rafting on the Ganga.
+        Haridwar is a major pilgrimage site known for Ganga Aarti.
+        Auli is a popular destination for skiing and snow activities during winter.
+    </p>
+ 
+   <button class="book-btn" onclick="goToBooking('uttarakhand')">
+    🚀 Book Now
+</button>
+<br>
+    <a href="index.html" class="back-btn">⬅ Back to Home</a>
+   
+</section>
+<script>
+function goToBooking(place){
+    window.location.href = "booking.html?to=" + place;
+}
+</script>
+
+</body>
+</html>

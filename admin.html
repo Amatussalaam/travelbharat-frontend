@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TravelBharat Admin Panel</title>
+
+<style>
+body { font-family: Arial; margin:0; background:#f4f7fb; }
+
+header {
+    background: linear-gradient(135deg,#1e90ff,#003366);
+    color:white; padding:20px; text-align:center; font-size:22px;
+}
+
+.container { padding:20px; }
+
+.stats { display:flex; gap:20px; flex-wrap:wrap; }
+
+.card {
+    flex:1; background:white; padding:20px; border-radius:10px;
+    text-align:center; font-weight:bold;
+}
+
+input {
+    padding:10px; width:100%; margin:10px 0;
+}
+
+table {
+    width:100%; border-collapse:collapse; margin-top:10px;
+    background:white;
+}
+
+th, td {
+    padding:10px; border-bottom:1px solid #ddd;
+    text-align:center;
+}
+
+th { background:#1e90ff; color:white; }
+
+button {
+    padding:6px 10px; margin:2px;
+    border:none; border-radius:5px; cursor:pointer;
+}
+
+.delete { background:red; color:white; }
+.edit { background:green; color:white; }
+
+</style>
+</head>
+
+<body>
+
+<header>TravelBharat Admin Dashboard</header>
+
+<div class="container">
+
+<!-- STATS -->
+<div class="stats">
+    <div class="card">👥 Users: <span id="totalUsers"></span></div>
+    <div class="card">🎫 Bookings: <span id="totalBookings"></span></div>
+    <div class="card">💰 Revenue: ₹<span id="totalRevenue"></span></div>
+</div>
+
+<!-- SEARCH -->
+<input type="text" id="search" placeholder="🔍 Search by city or type..." onkeyup="filterData()">
+
+<!-- USERS -->
+<h2>👥 Users</h2>
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Email/Phone</th>
+<th>Address</th>
+</tr>
+</thead>
+<tbody id="usersTable"></tbody>
+</table>
+
+<!-- BOOKINGS -->
+<h2>🎫 Bookings</h2>
+<table>
+<thead>
+<tr>
+<th>User</th> <!-- NEW -->
+<th>Email/phone</th> 
+<th>Route</th>
+<th>Type</th>
+<th>Class</th>
+<th>Passengers</th>
+<th>Price</th>
+<th>Date</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="bookingsTable"></tbody>
+</table>
+
+<button onclick="downloadReport()">📄 Download Report</button>
+
+</div>
+
+<script>
+const token = localStorage.getItem("token");
+
+if(!token){
+    alert("Login required");
+    window.location.href = "auth.html";
+}
+
+let allBookings = [];
+
+fetch("https://travelbharat-backend.onrender.com/admin/bookings-with-users", {
+    headers: { Authorization: token }
+})
+.then(res => res.json())
+.then(data => {
+
+    console.log(data);
+    if(!data.success){
+    alert("Access denied ❌");
+
+    // 🚫 STOP EVERYTHING
+    document.body.innerHTML = "<h1 style='text-align:center;'>❌ Access Denied</h1>";
+    return;
+}
+
+const users = data.users;
+    const bookings = data.bookings;
+    allBookings = bookings;
+
+    // STATS
+    document.getElementById("totalUsers").innerText = users.length;
+    document.getElementById("totalBookings").innerText = bookings.length;
+
+    let revenue = 0;
+    bookings.forEach(b => revenue += b.price);
+    document.getElementById("totalRevenue").innerText = revenue;
+
+    // USERS TABLE
+    users.forEach(u => {
+        usersTable.innerHTML += `
+        <tr>
+            <td>${u.name}</td>
+            <td>${u.email} </td>
+            <td>${u.address}</td>
+        </tr>
+        `;
+    });
+
+    renderBookings(bookings);
+
+});
+
+// RENDER BOOKINGS
+function renderBookings(bookings){
+    bookingsTable.innerHTML = "";
+
+    bookings.forEach(b => {
+
+        const type = b.type ? b.type.toUpperCase() : "";
+        const classType = capitalize(b.classType);
+        const userName = b.userId?.name || "Unknown";
+const userEmail = b.userId?.email || "No Email";
+        bookingsTable.innerHTML += `
+        <tr>
+                <td>${userName}</td>
+    <td>${userEmail}</td>
+            <td>${b.from} → ${b.to}</td>
+            <td>${type}</td>
+            <td>${classType}</td>
+            <td>${b.passengers}</td>
+            <td>₹${b.price}</td>
+            <td>${new Date(b.createdAt).toLocaleString()}</td>
+            <td>
+                <button class="edit" onclick='editBooking(${JSON.stringify(b)})'>Edit</button>
+                <button class="delete" onclick="deleteBooking('${b._id}')">Delete</button>
+            </td>
+        </tr>
+        `;
+    });
+}
+
+// DELETE
+function deleteBooking(id){
+    if(!confirm("Delete booking?")) return;
+
+    fetch(`https://travelbharat-backend.onrender.com/booking/${id}`, {
+        method:"DELETE",
+        headers:{ Authorization: token }
+    })
+    .then(()=>location.reload());
+}
+
+// EDIT
+function editBooking(b){
+
+    const newFrom = prompt("From:", b.from);
+    const newTo = prompt("To:", b.to);
+    const newType = prompt("Type (flight/train/bus/cab):", b.type);
+    const newClass = prompt("Class:", b.classType);
+
+    fetch(`https://travelbharat-backend.onrender.com/booking/${b._id}`, {
+        method:"PUT",
+        headers:{
+            "Content-Type":"application/json",
+            Authorization: token
+        },
+        body: JSON.stringify({
+            from:newFrom,
+            to:newTo,
+            type:newType,
+            classType:newClass,
+            adults: b.adults || 0,
+children: b.children || 0,
+infants: b.infants || 0
+        })
+    })
+    .then(()=>location.reload());
+}
+
+// SEARCH
+function filterData(){
+    const value = document.getElementById("search").value.toLowerCase();
+
+    const filtered = allBookings.filter(b =>
+        b.from.toLowerCase().includes(value) ||
+        b.to.toLowerCase().includes(value) ||
+        b.type.toLowerCase().includes(value)
+    );
+
+    renderBookings(filtered);
+}
+function capitalize(text){
+    if(!text) return "";
+    return text.charAt(0).toUpperCase() + text.slice(1);
+}
+// DOWNLOAD REPORT
+function downloadReport(){
+
+    let text = "TravelBharat Report\n\n";
+
+    allBookings.forEach(b => {
+        text += `${b.from} → ${b.to} | ${b.type} | ₹${b.price}\n`;
+    });
+
+    const blob = new Blob([text], { type: "text/plain" });
+    const link = document.createElement("a");
+
+    link.href = URL.createObjectURL(blob);
+    link.download = "report.txt";
+    link.click();
+}
+
+</script>
+
+</body>
+</html>

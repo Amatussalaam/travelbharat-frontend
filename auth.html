@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TravelBharat - Login / Signup</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #1e90ff, #6a5acd);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    width: 380px;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    color: #003366;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+.password-box {
+    position: relative;
+}
+
+.eye {
+    position: absolute;
+    right: 10px;
+    top: 13px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: #1e90ff;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+button:hover {
+    background: #003366;
+}
+
+.toggle {
+    text-align: center;
+    margin-top: 15px;
+    color: #1e90ff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.note {
+    text-align: center;
+    font-size: 12px;
+    color: gray;
+    margin-top: 10px;
+}
+/* =====================================================
+📱 TRAVELBHARAT AUTH MOBILE UI
+(Desktop UI stays SAME)
+===================================================== */
+
+@media screen and (max-width:768px){
+
+/* BODY */
+body{
+    padding:20px;
+    height:auto;
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+/* CONTAINER */
+.container{
+    width:100% !important;
+    max-width:420px;
+    padding:24px;
+    border-radius:22px;
+    box-sizing:border-box;
+
+    /* PREMIUM GLASS EFFECT */
+    backdrop-filter:blur(10px);
+
+    animation:mobileFade 0.5s ease;
+}
+
+/* TITLE */
+h2{
+    font-size:28px;
+    margin-bottom:20px;
+}
+
+/* INPUTS */
+input{
+    width:100%;
+    padding:14px;
+    font-size:15px;
+    border-radius:14px;
+    box-sizing:border-box;
+    margin:10px 0;
+}
+
+/* PASSWORD BOX */
+.password-box{
+    width:100%;
+}
+
+/* EYE ICON */
+.eye{
+    top:16px;
+    right:14px;
+    font-size:18px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    font-size:16px;
+    margin-top:14px;
+}
+
+/* TOGGLE TEXT */
+.toggle{
+    font-size:14px;
+    line-height:1.7;
+    margin-top:18px;
+}
+
+/* NOTE */
+.note{
+    font-size:12px;
+    line-height:1.6;
+    margin-top:14px;
+}
+
+/* FORGOT PASSWORD */
+div[onclick="forgotPassword()"]{
+    margin-top:8px;
+    text-align:right;
+    color:#1e90ff;
+    font-size:14px;
+    cursor:pointer;
+}
+
+
+/* MOBILE ANIMATION */
+@keyframes mobileFade{
+    from{
+        opacity:0;
+        transform:translateY(25px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+}
+
+/* =====================================================
+📱 EXTRA SMALL DEVICES
+===================================================== */
+
+@media screen and (max-width:480px){
+
+body{
+    padding:15px;
+}
+
+/* CONTAINER */
+.container{
+    padding:20px;
+    border-radius:18px;
+}
+
+/* TITLE */
+h2{
+    font-size:24px;
+}
+
+/* INPUTS */
+input{
+    padding:13px;
+    font-size:14px;
+}
+
+/* BUTTON */
+button{
+    padding:14px;
+    font-size:15px;
+}
+
+/* TOGGLE */
+.toggle{
+    font-size:13px;
+}
+
+/* NOTE */
+.note{
+    font-size:11px;
+}
+
+/* EYE */
+.eye{
+    font-size:16px;
+}
+
+/* FORGOT PASSWORD */
+div[onclick="forgotPassword()"]{
+    font-size:13px;
+}
+
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2 id="title">Login</h2>
+
+<input id="name" placeholder="Full Name" style="display:none;">
+<input id="email" placeholder="Email or Phone Number">
+<input id="address" placeholder="Address" style="display:none;">
+
+<div class="password-box">
+    <input id="password" type="password" placeholder="Password">
+    <span class="eye" onclick="togglePass('password')">👁️</span>
+</div>
+
+<div class="password-box" id="confirmBox" style="display:none;">
+    <input id="confirm" type="password" placeholder="Confirm Password">
+    <span class="eye" onclick="togglePass('confirm')">👁️</span>
+</div>
+<div onclick="forgotPassword()">Forgot Password?</div>
+<button onclick="submitForm()">Continue</button>
+
+<div class="toggle" onclick="toggleMode()" id="toggleText">
+    Don't have an account? Create Account
+</div>
+
+<div class="note">
+🔐 Your data is secure. Password is encrypted.
+</div>
+
+</div>
+<script>
+
+let isLogin = true;
+
+// 🔁 SWITCH MODE
+function toggleMode(){
+    isLogin = !isLogin;
+
+    document.getElementById("title").innerText =
+        isLogin ? "Login" : "Create Account";
+
+    document.getElementById("name").style.display =
+        isLogin ? "none" : "block";
+
+    document.getElementById("address").style.display =
+        isLogin ? "none" : "block";
+
+    document.getElementById("confirmBox").style.display =
+        isLogin ? "none" : "block";
+
+    document.getElementById("toggleText").innerText =
+        isLogin ? "Don't have an account? Create Account"
+                : "Already have an account? Login";
+}
+
+// 👁️ PASSWORD SHOW/HIDE
+function togglePass(id){
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
+/////FORGOT PASSWORD/////
+function forgotPassword(){
+
+    // ❌ prevent multiple popups
+    if(document.getElementById("fpModal")) return;
+
+    const box = document.createElement("div");
+    box.id = "fpModal";
+
+    box.innerHTML = `
+    <div style="
+        position:fixed;
+        top:0; left:0;
+        width:100%; height:100%;
+        background:rgba(0,0,0,0.6);
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        z-index:9999;
+    ">
+        <div style="
+            background:white;
+            padding:20px;
+            border-radius:10px;
+            width:300px;
+            text-align:center;
+            position:relative;
+        ">
+
+            <!-- ❌ CLOSE BUTTON -->
+            <span onclick="closeFP()" style="
+                position:absolute;
+                top:8px;
+                right:12px;
+                cursor:pointer;
+                font-size:18px;
+            ">❌</span>
+
+<h3 style="text-align:center;">🔐 Reset Password</h3>
+
+<!-- EMAIL -->
+<input 
+    id="fpEmail" 
+    placeholder="Enter Email"
+    style="
+        width:100%;
+        padding:12px;
+        margin:10px 0;
+        border:1px solid #ccc;
+        border-radius:8px;
+        box-sizing:border-box;
+    "
+>
+
+<!-- PASSWORD BOX -->
+<div style="
+    position:relative;
+    width:100%;
+    margin:10px 0;
+">
+
+    <input 
+        id="fpPass"
+        type="password"
+        placeholder="New Password"
+        style="
+            width:100%;
+            padding:12px 45px 12px 12px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            box-sizing:border-box;
+        "
+    >
+
+    <!-- SMALL EYE BUTTON -->
+    <button 
+        type="button"
+        onclick="togglePassword()"
+        style="
+            position:absolute;
+            right:10px;
+            top:50%;
+            transform:translateY(-50%);
+            background:none;
+            border:none;
+            cursor:pointer;
+            font-size:18px;
+            width:auto;
+            padding:0;
+            margin:0;
+            color:#555;
+        "
+    >
+        👁️
+    </button>
+
+</div>
+
+<!-- RESET BUTTON -->
+<button 
+    onclick="submitReset()" 
+    style="
+        width:100%;
+        margin-top:12px;
+        padding:12px;
+        background:#1e90ff;
+        color:white;
+        border:none;
+        border-radius:8px;
+        font-size:16px;
+        font-weight:bold;
+        cursor:pointer;
+    "
+>
+    Reset Password
+</button>
+</div>
+
+
+
+        </div>
+    </div>
+    `;
+
+    document.body.appendChild(box);
+
+    // ✅ auto focus cursor
+    setTimeout(() => {
+        document.getElementById("fpEmail").focus();
+    }, 100);
+}
+
+function togglePassword(){
+
+    const passInput = document.getElementById("fpPass");
+
+    if(passInput.type === "password"){
+        passInput.type = "text";
+    } else {
+        passInput.type = "password";
+    }
+}
+function submitReset(){
+
+    const email = document.getElementById("fpEmail").value;
+    const newPassword = document.getElementById("fpPass").value;
+
+    fetch("https://travelbharat-backend.onrender.com/reset-password", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, newPassword })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert(data.message);
+
+        localStorage.removeItem("token"); // 🔥 FIX
+
+        window.location.href = "auth.html"; // login again
+    });
+}
+// 🚀 SUBMIT FORM
+function submitForm(){
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const address = document.getElementById("address").value.trim();
+    const password = document.getElementById("password").value;
+    const confirm = document.getElementById("confirm").value;
+
+    // ✅ BASIC VALIDATION
+    if(!email || !password){
+        alert("Please fill Email & Password");
+        return;
+    }
+
+    if(!isLogin){
+        if(!name || !address){
+            alert("Please fill all details");
+            return;
+        }
+
+        if(password.length < 4){
+            alert("Password must be at least 4 characters");
+            return;
+        }
+
+        if(password !== confirm){
+            alert("Passwords do not match");
+            return;
+        }
+    }
+
+    const url = isLogin
+        ? "https://travelbharat-backend.onrender.com/login"
+        : "https://travelbharat-backend.onrender.com/signup";
+
+    const body = isLogin
+        ? { email, password }
+        : { name, email, address, password };
+
+    fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+        },
+        body: JSON.stringify(body)
+    })
+    .then(async res => {
+
+    if (!res.ok) {
+        const text = await res.text();
+        throw new Error("Server error: " + text.slice(0, 50));
+    }
+
+    return res.json();
+})
+    .then(data => {
+        console.log("SERVER RESPONSE:", data);  // 🔥 ADD THIS
+        if(!data.success){
+            alert("error: " + data.message);
+            return;
+        }
+
+        if(isLogin){
+            // ✅ SAVE TOKEN
+            localStorage.setItem("token", data.token);
+
+            alert("Login Successful ✅");
+
+            // 🔁 REDIRECT
+            window.location.href = "booking.html";
+
+        } else {
+            alert("Account Created ✅ Now Login");
+            toggleMode();
+        }
+
+    })
+    .catch(err => {
+        console.log(err);
+        alert("Server Error ❌");
+    });
+}
+</script>
+
+</body>
+</html>

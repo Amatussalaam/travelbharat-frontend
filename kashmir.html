@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kashmir - TravelBharat</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Unique Navbar Color */
+        .navbar {
+            background: #1e90ff; /* cool blue theme */
+            color: white;
+            padding: 15px 30px;
+        }
+
+        .navbar h1 {
+            margin: 0;
+        }
+
+        /* Page Styling */
+        .details-container {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .details-container img {
+            width: 400px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .details-container h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .details-container h3 {
+            font-size: 24px;
+            margin-top: 30px;
+            color: #1e90ff;
+        }
+
+        .details-container p {
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #1e90ff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background: #0f6edb;
+        }
+        .book-btn {
+    margin-top: 20px;
+    padding: 14px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    background: linear-gradient(135deg,#0077b6,#00b4d8);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg,#005f87,#0096c7);
+}
+/* =========================
+   MOBILE RESPONSIVE UI
+========================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 14px 16px;
+        text-align: center;
+    }
+
+    .navbar h1 {
+        font-size: 22px;
+    }
+
+    .details-container {
+        padding: 20px 15px;
+    }
+
+    .details-container h2 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .details-container h3 {
+        font-size: 22px;
+    }
+
+    .details-container p {
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: justify;
+    }
+
+    .details-container img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 14px;
+        margin-top: 15px;
+    }
+
+    .book-btn,
+    .back-btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 14px;
+        font-size: 16px;
+        margin-top: 18px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        box-sizing: border-box;
+    }
+}
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+
+    .details-container h2 {
+        font-size: 28px;
+    }
+
+    .details-container h3 {
+        font-size: 20px;
+    }
+
+    .details-container p {
+        font-size: 14px;
+    }
+
+    .book-btn,
+    .back-btn {
+        font-size: 15px;
+        padding: 13px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <h1>TravelBharat 🇮🇳</h1>
+</nav>
+
+<!-- Content -->
+<section class="details-container">
+
+    <h2>Kashmir</h2>
+    <p>Heaven on Earth with Snow, Valleys & Lakes</p>
+
+    <img src="images/kashmir.jpg" alt="Kashmir">
+
+    <h3>About Kashmir</h3>
+    <p>
+        Kashmir is one of the most beautiful regions in India, often called “Heaven on Earth”
+        due to its breathtaking landscapes and natural beauty. Surrounded by the Himalayas,
+        it offers snow-capped mountains, lush green valleys, and serene lakes.
+        The region is famous for its houseboats, traditional handicrafts, and rich culture.
+        Visitors can enjoy peaceful shikara rides on Dal Lake and explore scenic gardens.
+        Kashmir attracts tourists in all seasons for its unique charm and unforgettable views.
+    </p>
+
+    <h3>Best Time to Visit</h3>
+    <p>
+        The best time to visit Kashmir depends on the experience you want. Summer (April to June)
+        is ideal for sightseeing and enjoying pleasant weather. Autumn (September to November)
+        offers beautiful golden landscapes. Winter (December to February) is perfect for snow lovers
+        and activities like skiing in Gulmarg. Spring (March to early April) is known for blooming tulip gardens.
+    </p>
+
+    <h3>Top Attractions</h3>
+    <p>
+        Some of the top attractions in Kashmir include Dal Lake, where tourists enjoy houseboat stays
+        and shikara rides. Gulmarg is famous for skiing and snow sports.
+        Pahalgam is known for its scenic valleys and trekking routes.
+        Sonmarg offers stunning mountain views and glaciers.
+        Mughal Gardens like Shalimar Bagh and Nishat Bagh showcase historical beauty and design.
+    </p>
+
+       <button class="book-btn" onclick="goToBooking('kashmir')">
+    🚀 Book Now
+</button>
+<br>
+    <a href="index.html" class="back-btn">⬅ Back to Home</a>
+   
+
+</section>
+<script>
+function goToBooking(place){
+    window.location.href = "booking.html?to=" + place;
+}
+</script>
+
+</body>
+</html>

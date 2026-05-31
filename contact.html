@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - TravelBharat</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .contact-container {
+            padding: 50px;
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .contact-container h2 {
+            color: #ff6b35;
+            margin-bottom: 20px;
+        }
+
+        .contact-container p {
+            color: #555;
+        }
+
+        .contact-box {
+            margin-top: 20px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 90%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .contact-box button {
+            padding: 10px 20px;
+            background: #ff6b35;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .contact-box button:hover {
+            background: #e55a2b;
+        }
+
+        #responseMsg {
+            margin-top: 10px;
+            font-weight: bold;
+            color: green;
+        }
+        /* =====================================================
+📱 TRAVELBHARAT CONTACT PAGE MOBILE UI
+(Desktop UI remains unchanged)
+===================================================== */
+
+@media screen and (max-width:768px){
+
+/* BODY */
+body{
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+.navbar{
+    padding:14px 16px !important;
+    flex-direction:column;
+    align-items:center;
+    gap:15px;
+    height: 80%;
+
+}
+
+.logo{
+    font-size:24px;
+    text-align:center;
+}
+
+.nav-right{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+/* NAV LINKS */
+.nav-links{
+    width:100%;
+    display:flex;
+    flex-wrap:wrap;
+    gap:14px;
+    padding:0;
+}
+
+.nav-links li{
+    list-style:none;
+}
+
+.nav-links a{
+    font-size:14px;
+    padding: 8px 12px;
+}
+
+/* DARK BUTTON */
+#darkToggle{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    font-size:18px;
+    margin-left: 80%;
+}
+
+ .contact-container{
+    margin:18px 12px !important;
+    padding:22px !important;
+    border-radius:18px;
+    background:white;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+}
+
+
+/* TITLE */
+.contact-container h2{
+    font-size:30px;
+    line-height:1.4;
+}
+
+/* TEXT */
+.contact-container p{
+    font-size:15px;
+    line-height:1.8;
+}
+
+/* CONTACT BOX */
+.contact-box{
+    padding:18px !important;
+    border-radius:18px;
+    margin-top:18px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* INPUTS */
+.contact-box input,
+.contact-box textarea{
+    width:100% !important;
+    padding:14px;
+    font-size:15px;
+    border-radius:12px;
+    box-sizing:border-box;
+}
+
+/* BUTTON */
+.contact-box button{
+    width:100%;
+    padding:14px;
+    font-size:16px;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+/* RESPONSE MESSAGE */
+#responseMsg{
+    font-size:14px;
+    line-height:1.6;
+}
+
+/* BACK BUTTON */
+.contact-container a{
+    display:inline-block;
+    margin-top:10px;
+    padding:12px 18px;
+    background:linear-gradient(135deg,#1e90ff,#6a5acd);
+    color:white;
+    text-decoration:none;
+    border-radius:12px;
+    font-weight:bold;
+}
+
+/* FOOTER */
+.footer-container{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:25px;
+    padding:25px 18px;
+}
+
+.footer-box{
+    text-align:center;
+}
+
+.footer-box ul{
+    padding:0;
+}
+
+.footer-box li{
+    list-style:none;
+    margin-top:7px;
+}
+
+/* COPYRIGHT */
+.copyright{
+    text-align:center;
+    font-size:13px;
+    padding:18px;
+}
+
+/* FEEDBACK POPUP */
+.feedback-box{
+    width:92%;
+    padding:20px;
+    border-radius:18px;
+}
+
+/* STARS */
+.stars{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+}
+
+.stars span{
+    font-size:30px;
+}
+
+/* FEEDBACK TEXTAREA */
+.feedback-box textarea{
+    width:100%;
+    box-sizing:border-box;
+    border-radius:12px;
+    padding:12px;
+}
+
+/* FEEDBACK BUTTON */
+.feedback-box button{
+    width:100%;
+    padding:14px;
+    border-radius:12px;
+    font-size:15px;
+}
+
+/* TOUCH EFFECT */
+button,
+a,
+input,
+textarea{
+    -webkit-tap-highlight-color:transparent;
+}
+
+/* SMOOTH MOBILE */
+html{
+    scroll-behavior:smooth;
+}
+
+}
+
+/* =====================================================
+📱 EXTRA SMALL DEVICES
+===================================================== */
+
+@media screen and (max-width:480px){
+
+.logo{
+    font-size:20px;
+}
+
+.contact-container{
+    padding:18px !important;
+}
+
+.contact-container h2{
+    font-size:24px;
+}
+
+.contact-container p{
+    font-size:14px;
+}
+
+.contact-box{
+    padding:15px !important;
+}
+
+.contact-box input,
+.contact-box textarea{
+    font-size:14px;
+}
+
+.contact-box button{
+    font-size:15px;
+}
+
+.nav-links{
+    gap:10px;
+}
+
+.nav-links a{
+    font-size:13px;
+}
+
+.feedback-box{
+    padding:18px;
+}
+
+.stars span{
+    font-size:26px;
+}
+
+}
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <h1 class="logo">TravelBharat 🇮🇳</h1>
+
+    <div class="nav-right">
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#states">States</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+
+        <button id="darkToggle">🌙</button>
+    </div>
+</nav>
+
+<section class="contact-container">
+
+    <h2>Contact Us</h2>
+    <p>We would love to hear from you!</p>
+
+    <div class="contact-box">
+        <p>📧 Email: support@travelbharat.com</p>
+        <p>📞 Phone: +91 9876543210</p>
+    </div>
+
+    <div class="contact-box">
+        <h3>Send a Message</h3>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+
+            <button type="submit">Send Message</button>
+        </form>
+
+        <p id="responseMsg"></p>
+    </div>
+
+    <br><br>
+    <a href="index.html">⬅ Back to Home</a>
+
+</section>
+
+<footer id="footer">
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>TravelBharat</h3>
+            <p>Explore India like never before 🇮🇳</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#states">States</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Top Places</h3>
+            <ul>
+                <li><a href="goa.html">Goa</a></li>
+                <li><a href="kashmir.html">Kashmir</a></li>
+                <li><a href="rajasthan.html">Rajasthan</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Support</h3>
+            <ul>
+                <li><a href="privacy.html">Privacy Policy & Help</a></li>
+            </ul>
+        </div>
+
+    </div>
+
+    <p class="copyright">© 2026 TravelBharat. All Rights Reserved.</p>
+</footer>
+<!-- FEEDBACK POPUP -->
+<div id="feedbackPopup" class="feedback-popup">
+
+    <div class="feedback-box">
+
+        <h2>⭐ Rate Your Experience</h2>
+
+        <p>How was your booking experience?</p>
+
+        <div class="stars">
+
+            <span onclick="setRating(1)">★</span>
+            <span onclick="setRating(2)">★</span>
+            <span onclick="setRating(3)">★</span>
+            <span onclick="setRating(4)">★</span>
+            <span onclick="setRating(5)">★</span>
+
+        </div>
+
+        <textarea
+            id="feedbackText"
+            placeholder="Write your feedback..."
+        ></textarea>
+
+        <button onclick="submitFeedback()">
+            Submit Feedback
+        </button>
+
+    </div>
+
+</div>
+<script src="script.js"></script>
+</body>
+</html>

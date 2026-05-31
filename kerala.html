@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kerala - TravelBharat</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Unique Navbar Color */
+        .navbar {
+            background: #2e8b57; /* green nature theme */
+            color: white;
+            padding: 15px 30px;
+        }
+
+        .navbar h1 {
+            margin: 0;
+        }
+
+        /* Page Styling */
+        .details-container {
+            padding: 40px;
+            text-align: center;
+        }
+
+        .details-container img {
+            width: 400px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .details-container h2 {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .details-container h3 {
+            font-size: 24px;
+            margin-top: 30px;
+            color: #2e8b57;
+        }
+
+        .details-container p {
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #2e8b57;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+
+        .back-btn:hover {
+            background: #246b45;
+        }
+        .book-btn {
+    margin-top: 20px;
+    padding: 14px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    background: linear-gradient(135deg,#0077b6,#00b4d8);
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.book-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg,#005f87,#0096c7);
+}
+/* =========================
+   MOBILE RESPONSIVE UI
+========================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 14px 16px;
+        text-align: center;
+    }
+
+    .navbar h1 {
+        font-size: 22px;
+    }
+
+    .details-container {
+        padding: 20px 15px;
+    }
+
+    .details-container h2 {
+        font-size: 32px;
+        line-height: 1.2;
+    }
+
+    .details-container h3 {
+        font-size: 22px;
+    }
+
+    .details-container p {
+        font-size: 15px;
+        line-height: 1.8;
+        text-align: justify;
+    }
+
+    .details-container img {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        border-radius: 14px;
+        margin-top: 15px;
+    }
+
+    .book-btn,
+    .back-btn {
+        width: 100%;
+        max-width: 320px;
+        padding: 14px;
+        font-size: 16px;
+        margin-top: 18px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        box-sizing: border-box;
+    }
+}
+
+/* EXTRA SMALL DEVICES */
+@media (max-width: 480px) {
+
+    .details-container h2 {
+        font-size: 28px;
+    }
+
+    .details-container h3 {
+        font-size: 20px;
+    }
+
+    .details-container p {
+        font-size: 14px;
+    }
+
+    .book-btn,
+    .back-btn {
+        font-size: 15px;
+        padding: 13px;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+    <h1>TravelBharat 🇮🇳</h1>
+</nav>
+
+<!-- Content -->
+<section class="details-container">
+
+    <h2>Kerala</h2>
+    <p>God’s Own Country with Backwaters & Greenery</p>
+
+    <img src="images/kerala.jpeg" alt="Kerala">
+
+    <h3>About Kerala</h3>
+    <p>
+        Kerala, often called “God’s Own Country,” is one of the most beautiful states in India,
+        known for its lush greenery, serene backwaters, and peaceful environment.
+        Located on the southwestern coast, it offers a perfect blend of nature, culture, and tradition.
+        The state is famous for its houseboat cruises, Ayurvedic treatments, and rich biodiversity.
+        Kerala’s culture includes classical dance forms like Kathakali and traditional festivals like Onam.
+        It is a perfect destination for relaxation, wellness, and nature lovers.
+    </p>
+
+    <h3>Best Time to Visit</h3>
+    <p>
+        The best time to visit Kerala is from October to March when the weather is cool and pleasant,
+        making it ideal for sightseeing and backwater cruises.
+        Monsoon season (June to September) is also popular for Ayurvedic treatments and lush green landscapes.
+        Summers (April to May) can be hot and humid, but hill stations like Munnar remain comfortable.
+        Each season offers a unique experience for visitors.
+    </p>
+
+    <h3>Top Attractions</h3>
+    <p>
+        Kerala offers many popular attractions such as the backwaters of Alleppey, where visitors can enjoy
+        houseboat stays. Munnar is famous for its tea plantations and scenic hills.
+        Thekkady is known for wildlife and Periyar National Park.
+        Kovalam and Varkala beaches attract tourists for relaxation and coastal beauty.
+        Athirappilly Waterfalls, often called the “Niagara of India,” is another must-visit destination.
+    </p>
+   <button class="book-btn" onclick="goToBooking('kerala')">
+    🚀 Book Now
+</button>
+<br>
+    <a href="index.html" class="back-btn">⬅ Back to Home</a>
+ 
+</section>
+<script>
+function goToBooking(place){
+    window.location.href = "booking.html?to=" + place;
+}
+</script>
+
+</body>
+</html>

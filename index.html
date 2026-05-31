@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelBharat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+ <nav class="navbar">
+     <h1 class="logo">TravelBharat 🇮🇳</h1>
+        <div class="nav-right">
+    <!-- ROW 1 -->
+       <button id="darkToggle">🌙</button>
+
+        <button class="user-icon" onclick="toggleMenu()">
+            👨‍💼
+        </button>
+
+<div id="menu" style="display: none; position: absolute; right: 0px; background: white; border: 1px solid rgb(204, 204, 204); padding: 10px; border-radius: 8px;">
+        <div onclick="logout()" class="main-btn"> Logout</div><br>
+        <div onclick="deleteAccount()" class="main-btn"> Delete Account</div>
+    </div>
+    </div>
+    
+    <!-- ROW 2 -->
+    <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#states">States</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <!-- ROW 3 -->
+
+        <button class="book-btn" onclick="goToAuth()">
+            Login / Signup
+        </button>
+
+      
+
+
+</nav> 
+<!-- Hero -->
+<!-- Hero -->
+<section class="hero">
+    <h2 id="changing-text">Explore India 🇮🇳</h2>
+    <h2>Explore India State by State</h2>
+    <p>Discover culture, heritage & beauty of India</p>
+    <input type="text" id="search" placeholder="Search destinations...">
+</section>
+
+<!-- BOOKING SECTION -->
+<!-- NEW BOOKING INTRO -->
+<section class="booking-intro">
+
+    <h1>✈️ Travel Smart. Travel Safe. Travel Bharat 🇮🇳</h1>
+
+    <h2>🚀 Plan Your Journey Instantly</h2>
+
+    <p>
+        Flights ✈️ Trains 🚆 Buses 🚌 Cabs 🚖 — All in One Platform
+    </p>
+
+    <p>
+        Fast booking • Best prices • Trusted platform 💙
+    </p>
+
+    <button class="book-btn" onclick="checkLoginAndBook()">
+        🚀 Book Your Journey
+    </button>
+
+</section>
+<!-- OUR SERVICES -->
+<section class="services">
+
+    <h2>Our Services</h2>
+
+    <div class="service-grid">
+
+        <div class="service-card">
+            ✈️ Flights <br>
+            <span>Fast & Affordable</span>
+        </div>
+
+        <div class="service-card">
+            🚆 Trains <br>
+            <span>Easy Booking</span>
+        </div>
+
+        <div class="service-card">
+            🚌 Bus <br>
+            <span>Comfort Travel</span>
+        </div>
+
+        <div class="service-card">
+            🚖 Cab <br>
+            <span>Door to Door</span>
+        </div>
+
+    </div>
+
+</section>
+<div class="container">
+<!-- Categories -->
+<section class="categories">
+    <h2>Explore by Category</h2>
+    <div class="category-container">
+        <div class="category">Nature 🌿</div>
+        <div class="category">Heritage 🏛️</div>
+        <div class="category">Spiritual 🕌</div>
+        <div class="category">Adventure 🏔️</div>
+    </div>
+</section>
+
+<!-- States -->
+<section class="states" id="states">
+    <h2>Popular Destinations</h2>
+
+    <div class="card-container">
+
+      <a href="goa.html">  <div class="card" data-name="goa"><img src="images/goa.jpg"><h3>Goa</h3><p>Beaches & Nightlife</p></div> </a>
+      <a href="kerala.html">  <div class="card" data-name="kerala"><img src="images/kerala.jpeg"><h3>Kerala</h3><p>Backwaters & Nature</p></div></a>
+      <a href="rajasthan.html">  <div class="card" data-name="rajasthan" ><img src="images/rajasthan.jpg"><h3>Rajasthan</h3><p>Palaces & Desert</p></div></a>
+
+      <a href="mumbai.html"> <div class="card" data-name="mumbai"><img src="images/mumbai.jpeg"><h3>Mumbai</h3><p>City of Dreams</p></div></a>
+      <a href="kashmir.html"> <div class="card" data-name="kashmir"><img src="images/kashmir.jpg"><h3>Kashmir</h3><p>Heaven on Earth</p></div></a>
+      <a href="delhi.html"> <div class="card" data-name="delhi"><img src="images/delhi.jpg"><h3>Delhi</h3><p>Capital Culture</p></div></a>
+   
+      <a href="tamilnadu.html"> <div class="card" data-name="tamilnadu"><img src="images/tamil nadu.jpeg"><h3>Tamil Nadu</h3><p>Temples & Tradition</p></div></a>
+      <a href="uttarakhand.html">  <div class="card" data-name="uttarakhand"><img src="images/uttarakhand.jpg"><h3>Uttarakhand</h3><p>Hills & Spirituality</p></div></a>
+      <a href="assam.html">  <div class="card" data-name="assam"><img src="images/assam.jpg"><h3>Assam</h3><p>Tea Gardens</p></div></a>
+
+      <a href="punjab.html">  <div class="card" data-name="punjab"><img src="images/punjab.jpg"><h3>Punjab</h3><p>Rich Culture</p></div></a>
+      <a href="sikkim.html">  <div class="card" data-name="sikkim"><img src="images/sikkim.jpeg"><h3>Sikkim</h3><p>Mountains & Peace</p></div></a>
+      <a href="hyderabad.html">  <div class="card" data-name="hyderabad"><img src="images/hyderabad.jpeg"><h3>Hyderabad</h3><p>Historic City</p></div></a>
+
+    </div>
+</section>
+
+
+
+<!-- Why Section -->
+<section class="why">
+    <h2>Why TravelBharat?</h2>
+    <p>✔ Explore all states in one place</p>
+    <p>✔ Easy navigation</p>
+    <p>✔ Trusted travel information</p>
+</section>
+</div>
+<!-- FINAL CTA -->
+<section class="cta">
+
+    <h2>Start Your Journey Today ✈️</h2>
+    <p>Explore India like never before</p>
+
+    <button class="book-btn"onclick="goToBooking()">
+       🚀 Book Now
+    </button>
+
+</section>
+<!-- FEEDBACK POPUP -->
+<div id="feedbackPopup" class="feedback-popup">
+
+    <div class="feedback-box">
+
+        <h2>⭐ Rate Your Experience</h2>
+
+        <p>How was your booking experience?</p>
+
+        <div class="stars">
+
+            <span onclick="setRating(1)">★</span>
+            <span onclick="setRating(2)">★</span>
+            <span onclick="setRating(3)">★</span>
+            <span onclick="setRating(4)">★</span>
+            <span onclick="setRating(5)">★</span>
+
+        </div>
+
+        <textarea
+            id="feedbackText"
+            placeholder="Write your feedback..."
+        ></textarea>
+
+        <button onclick="submitFeedback()">
+            Submit Feedback
+        </button>
+
+    </div>
+
+</div>
+<!-- Footer -->
+<footer id="footer">
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>TravelBharat</h3>
+            <p>Explore India like never before 🇮🇳</p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#states">States</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="privacy.html">Privacy Policy </a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Top Places</h3>
+            <ul>
+                <li><a href="goa.html">Goa</a></li>
+                <li><a href="kashmir.html">Kashmir</a></li>
+                <li><a href="rajasthan.html">Rajasthan</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>Email: travel@bharat.com</p>
+            <p>Phone: +91 0000000000</p>
+        </div>
+
+    </div>
+
+    <p class="copyright">© 2026 TravelBharat. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+
+ </html>
